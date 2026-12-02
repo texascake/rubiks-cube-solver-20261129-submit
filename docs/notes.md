@@ -120,7 +120,7 @@ Proof artifacts: `/tmp/test-cube.mjs`, `/tmp/test-tables.mjs`,
   input/output directory overrides, which do not affect the search.
 - grade-local (`--driver process`, final commit): score **762,879**,
   passed 1, answered 10/10, L1 regrade reproduced byte for byte,
-  executions 38.5 s / 37.4 s of the 60 s wall (64% — the flag
+  executions 35.5 s / 32.1 s of the 60 s wall (slowest 59% — the flag
   `wall_budget_over_half` is noted; the 450M budget and ~32 s direct
   wall leave room for a slower grader sandbox). Eligible: ranked yes,
   prize yes. `makefun check`: ok true, failed [] (all transcript checks
