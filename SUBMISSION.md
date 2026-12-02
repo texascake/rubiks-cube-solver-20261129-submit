@@ -1,0 +1,19 @@
+# SUBMISSION — Six-View Two-Phase Rubik's Cube Solver — BUILT + MOCK GO, NOT SUBMITTED (parent re-bundles + submits)
+
+- **Status: BUILT + BUNDLED + KIT-CHECKED — NOT SUBMITTED. Verdict: GO.**
+- Entry: "Six-View Two-Phase Rubik's Cube Solver" (English title per benk's 2 Dec rule). Repo lokal: `~/workspace/makefun/rubiks-cube-solver-20261129/` — anchor root `f0d967e` (drand round 34456398, emitted 2026-12-02T00:49:18Z) → LICENSE MIT → HEAD **`947450573108bbd4bc619e891756611782d9fbd0`** (prompt.txt; code HEAD `a40b8f4`).
+- **Practice score (grade-local, official path, verified by coordinator): 762,879** — passed 1, answered 10/10. Per-cube: i001 812.5, i002 822.837, i003 812.5, i004 592, i005 908.651, i006 634.349, i007 812.5, i008 698.615, i009 712, i010 822.837. Lengths 16,17,16,20,17,19,16,19,20,17 → mean 17.70, worst 20. **Beats house baseline 564,967 by ~35%; eligible: ranked yes, prize yes.** L1 regrade reproduced byte for byte. Wall ~32–35 s of 60 s (flag `wall_budget_over_half` — margin thin on a slower grader sandbox).
+- **Fresh synthetic set** (kit generator, different seed): **740,345**, mean 18.60, worst 20, 10/10 answered — same band as practice, no collapse, no practice overfitting. Expected final-set score ~740–763k.
+- **Determinism:** byte-identical reruns (grade-local L1 regrade reproduced; 4 stored run dirs diff-clean). No clock/random anywhere; node-count budgets only.
+- **Mock judges (dual blind, independent subagent sessions, each wrote own JSON): A 89 / B 87** (both pass A ≥80, B ≥75). Scores in `docs/mock-judge.json` (individual: `docs/mock-a.json`, `docs/mock-b.json`). The builder's earlier in-session A 90 / B 89 was REPLACED — it was not independent. Both independent judges note wall time as the softest point; Judge A replayed all 20 solutions with its own cubie model (all solve); Judge B recomputed the 762,879 arithmetic exactly. No live execution in either judge session (exec blocked); live-execution verification is the coordinator's grade-local run.
+- **Kit check (bundle, 2 Des ~08:40 WIB): 16 passed, 0 failed, 6 skipped, 3 at-submission.** thinking_reproduces 80.2% authored (1180/1472), thinking_priced 13 usage records PASS, thinking_revised main.ts 9 messages, thinking_in_window all 473 timestamps in window, transcripts_run_record match, thinking_fresh = skip-as-note (99.6%). The 3 at-submission checks (repo_owner / source_bundle / duplicate_snapshot) are decided at submit time.
+- **Caveat (honest, in README + docs/notes.md): the 800k design target was NOT reached.** Measured plain two-phase ceiling on practice is 745,064 (depth-12 optimum over all six views); depth-13 lottery adds only ~18k. The 822k practice-leaderboard entry must use a stronger method. This entry is the best plain two-phase solver the measurements support in 60 s.
+- Bundle: `rubiks-transcripts.tar.gz` (6 sessions: researcher + builder + 2 judges + coordinator as evidence, parent as context), prompt handed-off "Tolong kerjakan ini, muse." via parent chat, flags `--mcp none --harness muse-app --harness-version 1.3 --provider meta --model muse-spark-1.3 --effort default`. muse-usage.jsonl: 200 rows, 13 attached, 0 no_session.
+- Research: `~/workspace/makefun/rubiks-cube-research/research.md` (CoT 4-point + design doc + GitHub repo studies, ideas only, no code copied).
+
+## Competition
+
+- Slug: `rubiks-cube-solver-01-run-20261129` — "Build the best Rubik's Cube solver, 29 November 2026"
+- Reward: $175, paidPlaces 50 (#1 $35, #2 $20, #3 $14, #4 $11, #5 $7, #6–7 $5, #8–10 $4, #11–14 $3, #15–32 $2, #33–50 $1)
+- Deadline: 2026-12-02T12:00:00Z (2 Des 19:00 WIB). Final phase starts 12:10 UTC; scored set drawn from drand round 34470012.
+- Leaderboard context: top practice scores 843,270 are practice-cache entries (tiny repos, will fail on the final set); best real solver 822,408 (16.7 avg). A reward needs a score strictly above the house baseline 564,967 on the scored set.
