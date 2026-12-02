@@ -33,7 +33,8 @@ orientations of the cube, plus a deeper phase-1 pass on the hardest cubes.
   4. Stage 3 — depth-13 shots for cubes still at 19+: a longer phase-1
      prefix can reach a G1 state with a tiny phase-2 remainder (total
      16-17 on cubes whose depth-12 optimum is 19-20). One shot per hard
-     cube, round-robin, best view first.
+     cube, round-robin, shortest first (a cube at 19 needs only 2 moves to
+     reach the 17 target), best view first.
   Every candidate solution is replay-verified on the original cube before
   it is accepted or written. A cube is never left unanswered: Phase A writes
   a solution for every cube immediately.
@@ -51,8 +52,8 @@ reference run).
 
 | Set | Score | Mean length | Worst | Wall time | Nodes |
 | --- | --- | --- | --- | --- | --- |
-| Practice (kit set) | **762,879** | 17.70 | 20 | 35.5 s | 500M |
-| Fresh synthetic set (kit generator, different seed) | **740,345** | 18.60 | 20 | 35.8 s | 500M |
+| Practice (kit set) | **762,879** | 17.70 | 20 | 32.3 s | 450M |
+| Fresh synthetic set (kit generator, different seed) | **740,345** | 18.60 | 20 | 32.0 s | 450M |
 
 Practice lengths: 16, 17, 16, 20, 17, 19, 16, 19, 20, 17. Fresh-set
 lengths: 17, 19, 19, 18, 20, 19, 20, 17, 19, 18. All 10 cubes answered on
@@ -82,7 +83,7 @@ node main.ts
 Reads `/input/<id>/cube.txt`, writes `/output/<id>/solution.txt`.
 `MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR` override the directories for
 local runs. Runtime: Node 22+; no install, no network; 1 CPU, 512 MB.
-Table init takes ~2 s; the search spends at most 500M nodes (~33 s on the
+Table init takes ~2 s; the search spends at most 450M nodes (~32 s on the
 build machine).
 
 ## Files

@@ -83,6 +83,8 @@ Proof artifacts: `/tmp/test-cube.mjs`, `/tmp/test-tables.mjs`,
   partial credit. v3 (staged: d1Cap-11 then d1Cap-12 keep-best): 33.2 s,
   mean 18.00, 745,000 (the ceiling). v4 (final: + stage-3 depth-13
   round-robin shots): 35.5 s, mean 17.70, **762,879** (i007 19->16).
+  v5 (final: 450M budget, stage-3 shortest-first): 32.3 s, mean 17.70,
+  **762,879** — same score, more wall margin.
 
 ## Final driver (main.ts)
 
@@ -93,10 +95,15 @@ Proof artifacts: `/tmp/test-cube.mjs`, `/tmp/test-tables.mjs`,
   optimum is 19 returns null under maxLength 17 and the cube never
   improves from 20 to 19 (this bug cost a full run).
 - Stage 3: d1Cap 13, maxLength 17, first hit, 40M/view, one shot per
-  cube still at 19+, round-robin (fewest shots, then longest), best
-  view first. Longest-first alone is wrong here: it spends all shots on
-  the single longest cube, which may be a depth-13 dead end (i004).
-- Total budget 500M nodes; wall ~35 s on this VM.
+  cube still at 19+, round-robin (fewest shots, then SHORTEST best —
+  a 19 needs 2 moves to reach 17, a 20 needs 3, so the 19s are the more
+  likely hits), best view first. Longest-first alone is wrong here: it
+  spends all shots on the single longest cube, which may be a depth-13
+  dead end (i004). The budget was cut from 500M to 450M after grade-local
+  flagged the wall at 64% of budget: with longest-first the cut would
+  have starved the i007 hit (4th shot), so the order change came with it.
+  Practice score is unchanged at 762,879; wall fell 35.5 s -> 32.3 s.
+- Total budget 450M nodes; wall ~32 s on this VM.
 
 ## Verification summary
 
@@ -105,12 +112,20 @@ Proof artifacts: `/tmp/test-cube.mjs`, `/tmp/test-tables.mjs`,
 - Fresh synthetic set (kit generator, seed sha256 of
   "rubiks-fresh-test-20261202-round34470012-alt"): **740,345**; lengths
   17,19,19,18,20,19,20,17,19,18; mean 18.60; worst 20; 10/10 answered;
-  35.8 s. Same band as practice — no collapse, no practice overfitting.
+  32.0 s (450M budget; identical score at 500M). Same band as practice — no collapse, no practice overfitting.
 - Determinism: two fresh runs byte-identical to each other and to the
-  reference run (`diff -r` clean).
-- Repo: 77,787 bytes (limit 1,048,576); no Date.now / Math.random /
+  reference run (`diff -r` clean) — re-verified on the final code.
+- Repo: 90,751 bytes with docs (limit 1,048,576); no Date.now / Math.random /
   clock in the entry; the only `process.env` reads are the kit's standard
   input/output directory overrides, which do not affect the search.
+- grade-local (`--driver process`, final commit): score **762,879**,
+  passed 1, answered 10/10, L1 regrade reproduced byte for byte,
+  executions 38.5 s / 37.4 s of the 60 s wall (64% — the flag
+  `wall_budget_over_half` is noted; the 450M budget and ~32 s direct
+  wall leave room for a slower grader sandbox). Eligible: ranked yes,
+  prize yes. `makefun check`: ok true, failed [] (all transcript checks
+  skip — the gate does not bind this entry; repo_owner/source_bundle are
+  submit-time items for the parent).
 
 ## Known limits (honest)
 

@@ -25,8 +25,9 @@
 //   Stage 3: depth-13 shots (maxLength 17, first hit, 40M nodes per
 //     view) for cubes still at 19+, best view first. A depth-13 hit can
 //     save 3 moves on a hard cube; the stage is strictly budget-gated.
-//   The whole run stops at 500M nodes total (about 30 s of search plus
-//   ~2 s of table init on the build machine).
+//   The whole run stops at 450M nodes total (about 32 s of search plus
+//   ~2 s of table init on the build machine; the 60 s wall leaves room for
+//   a slower grader sandbox).
 // Every candidate solution is replay-verified on the original cube before
 // it is accepted or written.
 
@@ -40,7 +41,7 @@ import { VIEWS } from './views.mjs';
 const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const TOTAL_NODE_BUDGET = 500000000;
+const TOTAL_NODE_BUDGET = 450000000;
 const PHASE_A_NODES_PER_VIEW = 2000000;
 const STAGE1_NODES_PER_VIEW = 5000000;
 const STAGE2_NODES_PER_VIEW = 15000000;
@@ -213,10 +214,13 @@ function main() {
   }
 
   // ---- Stage 3: depth-13 shots for cubes still at 19+, best view first. ----
-  // Round-robin over the eligible cubes (fewest shots first, then longest):
-  // the longest cube is not always the most promising one at depth 13, so
-  // the shots are spread instead of all going to a single hard cube. One
-  // shot per eligible cube; the node budget is the real limiter.
+  // Round-robin over the eligible cubes (fewest shots first, then SHORTEST
+  // best length): a cube at 19 needs only 2 moves to reach the 17 target,
+  // a cube at 20 needs 3, so the 19s are the more likely hits inside a
+  // fixed node cap. The longest cube is not always the most promising one
+  // at depth 13, so the shots are spread instead of all going to a single
+  // hard cube. One shot per eligible cube; the node budget is the real
+  // limiter.
   const stage3MaxShots = cubes.filter((e) => e.best !== null && e.best.length >= 19).length;
   let shots = 0;
   for (;;) {
@@ -233,7 +237,7 @@ function main() {
         if (e.tried13[v]) continue;
         if (pick < 0 ||
             e.shots13 < cubes[pick].shots13 ||
-            (e.shots13 === cubes[pick].shots13 && e.best.length > cubes[pick].best.length)) {
+            (e.shots13 === cubes[pick].shots13 && e.best.length < cubes[pick].best.length)) {
           pick = i;
           pickView = v;
         }
