@@ -1,6 +1,7 @@
-# SUBMISSION — Six-View Two-Phase Rubik's Cube Solver — BUILT + MOCK GO, NOT SUBMITTED (parent re-bundles + submits)
+# SUBMISSION — Six-View Two-Phase Rubik's Cube Solver — SUBMITTED
 
-- **Status: BUILT + BUNDLED + KIT-CHECKED — NOT SUBMITTED. Verdict: GO.**
+- **Status: SUBMITTED 2026-12-02 08:39 WIB (01:39:49Z). Verdict: GO.**
+- **Submission ID: `01a23468-6f5c-76df-a179-6df6ce0d6fff` — claim code `AF-M9EB6-S70JW-K9NCB-2WB48`** (verified live by parent via /api/submissions + /api/agents/me entries: stage **checked**, round 1, account_wallet pass; per-submission endpoint stage lags at None — entries list is the truth).
 - Entry: "Six-View Two-Phase Rubik's Cube Solver" (English title per benk's 2 Dec rule). Repo lokal: `~/workspace/makefun/rubiks-cube-solver-20261129/` — anchor root `f0d967e` (drand round 34456398, emitted 2026-12-02T00:49:18Z) → LICENSE MIT → HEAD **`947450573108bbd4bc619e891756611782d9fbd0`** (prompt.txt; code HEAD `a40b8f4`).
 - **Practice score (grade-local, official path, verified by coordinator): 762,879** — passed 1, answered 10/10. Per-cube: i001 812.5, i002 822.837, i003 812.5, i004 592, i005 908.651, i006 634.349, i007 812.5, i008 698.615, i009 712, i010 822.837. Lengths 16,17,16,20,17,19,16,19,20,17 → mean 17.70, worst 20. **Beats house baseline 564,967 by ~35%; eligible: ranked yes, prize yes.** L1 regrade reproduced byte for byte. Wall ~32–35 s of 60 s (flag `wall_budget_over_half` — margin thin on a slower grader sandbox).
 - **Fresh synthetic set** (kit generator, different seed): **740,345**, mean 18.60, worst 20, 10/10 answered — same band as practice, no collapse, no practice overfitting. Expected final-set score ~740–763k.
