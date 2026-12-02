@@ -1,0 +1,21 @@
+NOTICE
+
+Six-View Two-Phase Rubik's Cube Solver — make.fun entry
+rubiks-cube-solver-01-run-20261129.
+
+All code in this repository was written for this entry in the author's own
+session, from the entry's design document and the author's own knowledge of
+the cube. No file was copied from any other implementation.
+
+Algorithmic lineage: the solver follows the two-phase method for the 3x3x3
+cube published by Herbert Kociemba — a phase-1 search into the subgroup G1
+followed by a phase-2 search inside G1 — and uses the Kociemba facelet
+ordering (U, R, F, D, L, B) for cube strings, the same ordering popularised
+by the MIT-licensed cubejs project. The cubie model, the coordinate and
+pruning tables, the search, the view transforms and the driver are original
+implementations written for this entry; they are not derived from cubejs or
+from any other solver's source code.
+
+The competition kit's baseline two-phase solver and its cube module were
+used only as black-box oracles during testing (run and compare outputs);
+no code was read, transcribed or copied from them.
